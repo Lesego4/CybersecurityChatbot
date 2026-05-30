@@ -1,0 +1,70 @@
+﻿<Window x:Class="CybersecurityChatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cybersecurity Chatbot" 
+        Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#1a1a2e">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#16213e" CornerRadius="10" Padding="10" Margin="0,0,0,10">
+            <TextBlock Text="🔐 CYBERSECURITY AWARENESS CHATBOT" 
+                       Foreground="#e94560" 
+                       FontSize="18" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Chat Display Area - Removed CornerRadius -->
+        <ScrollViewer Grid.Row="1" x:Name="ChatScrollViewer" Background="#16213e">
+            <StackPanel x:Name="ChatMessagesPanel" Margin="10"/>
+        </ScrollViewer>
+
+        <!-- Input Area -->
+        <Border Grid.Row="2" Background="#16213e" CornerRadius="10" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="UserInputTextBox" 
+                         Grid.Column="0"
+                         Foreground="White"
+                         Background="#0f3460"
+                         BorderThickness="0"
+                         FontSize="14"
+                         Padding="10"
+                         KeyDown="UserInputTextBox_KeyDown"/>
+
+                <Button x:Name="SendButton" 
+                        Grid.Column="1"
+                        Content="SEND"
+                        Background="#e94560"
+                        Foreground="White"
+                        Width="70"
+                        Height="35"
+                        Margin="5"
+                        Click="SendButton_Click"/>
+
+                <Button x:Name="VoiceButton" 
+                        Grid.Column="2"
+                        Content="VOICE"
+                        Background="#0f3460"
+                        Foreground="White"
+                        Width="70"
+                        Height="35"
+                        Margin="5"
+                        Click="VoiceButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
